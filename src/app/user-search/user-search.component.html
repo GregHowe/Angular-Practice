@@ -1,0 +1,7 @@
+
+<input [formControl]="searchControl" placeholder="Search user by name" />
+
+<ul>
+  <li *ngFor="let user of results">
+        {{ user.name }}
+  </li>

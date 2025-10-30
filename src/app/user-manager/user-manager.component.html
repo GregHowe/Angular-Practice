@@ -1,0 +1,54 @@
+<h2>User Manager</h2>
+
+<!-- 🔍 Search Filter -->
+<input [formControl]="searchControl" placeholder="Search users..." class="filter-input" />
+
+<!-- ➕ Add new user -->
+<div class="add-form">
+  <input [(ngModel)]="newUser.name" placeholder="Name" />
+  <input [(ngModel)]="newUser.email" placeholder="Email" />
+  <input [(ngModel)]="newUser.image" placeholder="Image URL" />
+  <button (click)="addUser()">Add</button>
+</div>
+
+<!-- 📋 User Table -->
+<table>
+  <thead>
+    <tr>
+      <th>Image</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of filteredUsers">
+      <td><img [src]="user.image" width="50" height="50" /></td>
+
+      <!-- Editable row -->
+      <td *ngIf="editingUser?.id === user.id; else viewName">
+            <input [(ngModel)]="editingUser!.name" />
+      </td>
+      <ng-template #viewName>
+        <td>{{ user.name }}</td>
+      </ng-template>
+
+      <td *ngIf="editingUser?.id === user.id; else viewEmail">
+        <input [(ngModel)]="editingUser!.email" />
+      </td>
+      <ng-template #viewEmail>
+        <td>{{ user.email }}</td>
+      </ng-template>
+
+      <td>
+        <ng-container *ngIf="editingUser?.id === user.id; else actionButtons">
+          <button (click)="saveEdit()">💾 Save</button>
+        </ng-container>
+        <ng-template #actionButtons>
+          <button (click)="editUser(user)">✏️ Edit</button>
+          <button (click)="deleteUser(user.id)">🗑 Delete</button>
+        </ng-template>
+      </td>
+    </tr>
+  </tbody>
+</table>

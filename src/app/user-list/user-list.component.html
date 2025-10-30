@@ -1,0 +1,8 @@
+<h3>User List</h3>
+
+<ul>
+  <li *ngFor="let user of users">{{ user }}</li>
+</ul>
+
+<input type="text" [(ngModel)]="newUser" placeholder="Enter new user name" />
+<button (click)="addUser()">Add User</button>

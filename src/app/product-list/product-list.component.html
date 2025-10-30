@@ -1,0 +1,7 @@
+<h3>Product List</h3>
+<app-product-card 
+    *ngFor="let p of product" 
+    [name]="p.name"  
+    [price]="p.price" 
+    (buy)="onBuyProduct($event)"  >
+</app-product-card>
